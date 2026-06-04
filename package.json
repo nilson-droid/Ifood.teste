@@ -1,0 +1,19 @@
+{
+  "name": "ifood-supabase-sync",
+  "version": "1.0.0",
+  "description": "Integração iFood API → Supabase para dashboard de restaurante",
+  "type": "module",
+  "main": "ifood.service.js",
+  "scripts": {
+    "start": "RUN_SCHEDULER=true node ifood.service.js",
+    "sync:once": "node -e \"import('./ifood.service.js').then(m => m.sincronizar())\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.0",
+    "node-cron": "^3.0.3",
+    "dotenv": "^16.4.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
